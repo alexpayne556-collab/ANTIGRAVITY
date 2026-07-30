@@ -1,0 +1,23 @@
+# Anti-Gravity Market Intelligence Engine Build Plan
+
+- [x] Official System Naming: **Anti-Gravity** (distinct from `cosmos` and older builds)
+- [x] Review `alexpayne556-collab` GitHub repositories and extract core conceptual ideas
+  - [x] Biological Cell Consensus Architecture from `neural-network-system-trader-` (Cellular assertions: WHY / RISK / INVALIDATION)
+  - [x] Pack Collaboration & Multi-AI Roles from `the-wolf-pack-v1.1`
+  - [x] Desktop App Companion Formatting for Robinhood / Fidelity ATP from `trading-companion-2026`
+- [x] Build core Python modules in `engine/` (10 modules created)
+  - [x] `anti_gravity.py` — Cellular Biological Consensus Engine
+  - [x] `ingestion.py` — Multi-source ingestion & technology foresight theses
+  - [x] `gating.py` — Market cap bounds ($20M-$300M), cash burn math, S-3/ATM dilution gates, ATR trailing stops, sector guardrails
+  - [x] `entry_zones.py` — Volatility Entry Bands, Confirmation Triggers, Momentum Breakout Chase
+  - [x] `classification.py` — 11-pattern taxonomy & hold horizon routing (Branches A-D)
+  - [x] `audit.py` — 3x daily schema validation & auto-repair
+  - [x] `calibration.py` — Rolling 30-day pattern win-rate evaluation & macro regime switching
+  - [x] `dashboard.py` — Decision card formatting & front-end JSON payload generator
+  - [x] `liquidity.py` — Micro-cap position sizing (10% ADV cap) & source credibility scoring
+  - [x] `backtest.py` — Replay simulation engine
+  - [x] `git_sync.py` — GitHub export manifest generator
+  - [x] `alerts.py` — Multi-channel notification formatting
+- [x] Implement unit tests in `tests/` across 14 test modules
+- [x] Run unit test suite and verify 100% test pass rate (30/30 passed)
+- [x] Validate alignment with master Google Workspace sheets and documents
