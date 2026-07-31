@@ -1,23 +1,40 @@
 # Anti-Gravity Market Intelligence Engine Build Plan
 
 - [x] Official System Naming: **Anti-Gravity** (distinct from `cosmos` and older builds)
-- [x] Review `alexpayne556-collab` GitHub repositories and extract core conceptual ideas
-  - [x] Biological Cell Consensus Architecture from `neural-network-system-trader-` (Cellular assertions: WHY / RISK / INVALIDATION)
-  - [x] Pack Collaboration & Multi-AI Roles from `the-wolf-pack-v1.1`
-  - [x] Desktop App Companion Formatting for Robinhood / Fidelity ATP from `trading-companion-2026`
-- [x] Build core Python modules in `engine/` (10 modules created)
+- [x] Build 7 core Python modules in `engine/`
   - [x] `anti_gravity.py` — Cellular Biological Consensus Engine
   - [x] `ingestion.py` — Multi-source ingestion & technology foresight theses
   - [x] `gating.py` — Market cap bounds ($20M-$300M), cash burn math, S-3/ATM dilution gates, ATR trailing stops, sector guardrails
   - [x] `entry_zones.py` — Volatility Entry Bands, Confirmation Triggers, Momentum Breakout Chase
-  - [x] `classification.py` — 11-pattern taxonomy & hold horizon routing (Branches A-D)
+  - [x] `classification.py` — 11-pattern taxonomy, hold horizon routing (Branches A-D), & UNCLASSIFIED Anomaly Audit
   - [x] `audit.py` — 3x daily schema validation & auto-repair
-  - [x] `calibration.py` — Rolling 30-day pattern win-rate evaluation & macro regime switching
+  - [x] `calibration.py` — Rolling 30-day pattern win-rate evaluation, Module Lifecycle Manager, Fading Edge Decay Retirement, & macro regime switching
   - [x] `dashboard.py` — Decision card formatting & front-end JSON payload generator
   - [x] `liquidity.py` — Micro-cap position sizing (10% ADV cap) & source credibility scoring
-  - [x] `backtest.py` — Replay simulation engine
-  - [x] `git_sync.py` — GitHub export manifest generator
-  - [x] `alerts.py` — Multi-channel notification formatting
-- [x] Implement unit tests in `tests/` across 14 test modules
-- [x] Run unit test suite and verify 100% test pass rate (30/30 passed)
+- [x] Build 4 infrastructure & integration modules in `engine/`
+  - [x] `backtest.py` — Replay simulation engine, 70/30 In-Sample/Out-of-Sample Holdout Split, & Harvey-Liu-Zhu t-stat > 3.0 factor zoo defense
+  - [x] `git_sync.py` — GitHub repository manifest & `README.md` / `requirements.txt` generator
+  - [x] `alerts.py` — Multi-channel email & webhook alert formatting
+  - [x] `sheets_bridge.py` — Live Interconnecting Data Bridge between Google Sheets API & local terminal / VS Code / Claude Code
+- [x] Build T-1000 Regenerative Arm Engine & Discovery Modules in `engine/`
+  - [x] `regenerative_arm.py` — Autonomously detects capability gaps and constructs new Python code modules (`car_model.py` & `mandate_lift.py`)
+  - [x] `car_model.py` — Sector-adjusted Cumulative Abnormal Return (CAR) calculation
+  - [x] `mandate_lift.py` — $5 price floor institutional mandate exclusion lift detection
+  - [x] `asr_program.py` — Accelerated Share Repurchase (ASR) bank VWAP order flow floor detector
+  - [x] `warrant_squeeze.py` — Micro-cap warrant leverage detector
+- [x] Build Darwinian Evolutionary Engine v2.0 in `engine/`
+  - [x] `darwin_evolver.py` — Split Birth Fitness (Prior) vs Survival Fitness (Posterior Expectancy), Inheritance of Screenable Constraints on Death to `KILLED.md`, and Disclosure-Recognition Lead Time Gap Optimization (AXTI 28-day window)
+- [x] Implement Task 9 UNCLASSIFIED Anomaly Protocol & Active Class Cap
+  - [x] Mandatory 4 fields: (1) Mover details, (2) Screenable precondition, (3) Document trigger, (4) Specific structural reason why fits NO class
+  - [x] 3-Row Growth Rule: Formulate candidate pattern with falsifier + screenable query when 3 UNCLASSIFIED rows share common structure
+  - [x] Active Testing Class Cap: Max 8 active testing classes; candidate patterns queued until an active class graduates or dies
+- [x] Implement Module Retirement Rules, Fading Edge Decay, & Birth Control Constraints
+  - [x] Declared Payoff Shape at birth (`TARGET_HIT_RATE` and `TARGET_PAYOFF_RATIO`)
+  - [x] Expectancy Calculation: `(Win Rate * Avg Win) - ((1 - Win Rate) * Avg Loss)`
+  - [x] Three States: PROVISIONAL (< 30 observations, protected), ACTIVE (Expectancy > 0), RETIRED (Expectancy <= 0, logged to `KILLED.md`)
+  - [x] Fading Edge Decay Retirement: Retire winning modules if expectancy declines across 3 consecutive 30-observation windows while still positive
+  - [x] Early-Kill Trigger: Engineering defect failures only before 30 observations
+  - [x] Birth Control Cap: Max 3 provisional modules active simultaneously
+- [x] Implement unit tests in `tests/` across 22 test modules
+- [x] Run unit test suite and verify 100% test pass rate (44/44 passed)
 - [x] Validate alignment with master Google Workspace sheets and documents

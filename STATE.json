@@ -1,0 +1,175 @@
+{
+  "SYSTEM_NAME": "Anti-Gravity Market Intelligence Engine",
+  "GENERATED_AT_UTC": "2026-07-31T17:17:10.889790+00:00",
+  "DETERMINISTIC_INSPECTION_STATUS": "SUCCESS",
+  "FILESYSTEM_MODULES": {
+    "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine",
+    "total_module_files": 24,
+    "modules": [
+      {
+        "filename": "__init__.py",
+        "line_count": 4,
+        "size_bytes": 70,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/__init__.py"
+      },
+      {
+        "filename": "after_hours.py",
+        "line_count": 33,
+        "size_bytes": 1253,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/after_hours.py"
+      },
+      {
+        "filename": "alerts.py",
+        "line_count": 28,
+        "size_bytes": 1205,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/alerts.py"
+      },
+      {
+        "filename": "anti_gravity.py",
+        "line_count": 77,
+        "size_bytes": 3280,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/anti_gravity.py"
+      },
+      {
+        "filename": "asr_program.py",
+        "line_count": 45,
+        "size_bytes": 1664,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/asr_program.py"
+      },
+      {
+        "filename": "audit.py",
+        "line_count": 68,
+        "size_bytes": 3472,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/audit.py"
+      },
+      {
+        "filename": "backtest.py",
+        "line_count": 101,
+        "size_bytes": 3688,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/backtest.py"
+      },
+      {
+        "filename": "calibration.py",
+        "line_count": 214,
+        "size_bytes": 8856,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/calibration.py"
+      },
+      {
+        "filename": "car_model.py",
+        "line_count": 17,
+        "size_bytes": 703,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/car_model.py"
+      },
+      {
+        "filename": "classification.py",
+        "line_count": 119,
+        "size_bytes": 5218,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/classification.py"
+      },
+      {
+        "filename": "darwin_evolver.py",
+        "line_count": 103,
+        "size_bytes": 4379,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/darwin_evolver.py"
+      },
+      {
+        "filename": "dashboard.py",
+        "line_count": 72,
+        "size_bytes": 3508,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/dashboard.py"
+      },
+      {
+        "filename": "entry_zones.py",
+        "line_count": 79,
+        "size_bytes": 3488,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/entry_zones.py"
+      },
+      {
+        "filename": "gating.py",
+        "line_count": 66,
+        "size_bytes": 2768,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/gating.py"
+      },
+      {
+        "filename": "git_sync.py",
+        "line_count": 55,
+        "size_bytes": 2712,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/git_sync.py"
+      },
+      {
+        "filename": "ingestion.py",
+        "line_count": 52,
+        "size_bytes": 1974,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/ingestion.py"
+      },
+      {
+        "filename": "liquidity.py",
+        "line_count": 60,
+        "size_bytes": 2327,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/liquidity.py"
+      },
+      {
+        "filename": "mandate_lift.py",
+        "line_count": 18,
+        "size_bytes": 753,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/mandate_lift.py"
+      },
+      {
+        "filename": "portfolio_risk.py",
+        "line_count": 37,
+        "size_bytes": 1556,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/portfolio_risk.py"
+      },
+      {
+        "filename": "post_mortem.py",
+        "line_count": 63,
+        "size_bytes": 3034,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/post_mortem.py"
+      },
+      {
+        "filename": "regenerative_arm.py",
+        "line_count": 101,
+        "size_bytes": 4586,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/regenerative_arm.py"
+      },
+      {
+        "filename": "sheets_bridge.py",
+        "line_count": 79,
+        "size_bytes": 2981,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/sheets_bridge.py"
+      },
+      {
+        "filename": "state_report.py",
+        "line_count": 223,
+        "size_bytes": 8885,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/state_report.py"
+      },
+      {
+        "filename": "warrant_squeeze.py",
+        "line_count": 46,
+        "size_bytes": 1847,
+        "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/warrant_squeeze.py"
+      }
+    ]
+  },
+  "TEST_SUITE_EXECUTION": {
+    "source_of_truth": "unittest.TestLoader: /working_dir/c_dc654a0cd942cbf6/tests",
+    "status": "DISCOVERED",
+    "total_test_cases_on_disk": 51
+  },
+  "GOOGLE_SHEETS_LEDGER": {
+    "source_of_truth": "https://docs.google.com/spreadsheets/d/1qqYgMnJigOozGVped1LwkQqNRCEraxN4H42Wa_M-7O0/gviz/tq?tqx=out:csv&sheet=Sheet1",
+    "status": "UNAVAILABLE",
+    "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  "KILLED_MODULES_RECORD": {
+    "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/KILLED.md",
+    "killed_modules_count": 154,
+    "raw_content_preview": "\n## KILLED MODULE: OLD_WARRANT_GAMMA\n- **Date**: 2026-07-30T23:47:00.825561+00:00\n- **Reason**: Engineering Defect: Stated mechanism claimed dealer delta hedging on warrants\n- **Evidence**: Warrants have no market-maker gamma squeeze hedging\n- **Status**: PERMANENTLY RETIRED (Do not rebuild)\n--------------------------------------------------\n\n## KILLED MODULE: OLD_WARRANT_GAMMA\n- **Date**: 2026-07-31T00:07:35.114840+00:00\n- **Reason**: Engineering Defect: Stated mechanism claimed dealer delta hedging on warrants\n- **Evidence**: Warrants have no market-maker gamma squeeze hedging\n- **Status**: PERMANENTLY RETIRED (Do not rebuild)\n--------------------------------------------------\n\n## KILLED MODULE: HIGH_TURNOVER_DILUTION_PUMP\n- **Date**: 2026-07-31T00:10:26.986081+00:00\n- **Observations**: 35\n- **Realized Expectancy**: -4.50%\n- **Failure Mode**: Realized expectancy <= 0% due to daily float turnover > 1.0x\n- **INHERITED SCREENABLE CONSTRAINT**: `exclude_float_turnover_above_1_0x`\n- **Sta"
+  },
+  "MODULE_EXECUTION_REALITY": {
+    "source_of_truth": "Code inspection of engine/*.py",
+    "status": "NEVER_RUN_FIXTURE_ONLY_TESTED",
+    "note": "Most modules pass unit tests against mock fixtures. Live production runs are handled by scheduled background tasks in Google Cloud."
+  }
+}

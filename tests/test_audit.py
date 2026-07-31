@@ -15,26 +15,28 @@ class TestAudit(unittest.TestCase):
             "FALSIFIER": "Price breaks below 88.00",
             "SOURCE_URL": "https://www.sec.gov/edgar",
             "HOW_FOUND": "EDGAR Sweep",
-            "OUTCOME": "HIT",
-            "SCORED_AT": "2026-07-30T17:00:00Z"
+            "OUTCOME": "HIT_BRANCH_A",
+            "SCORED_AT": "2026-07-30T17:00:00Z",
+            "FAILURE_CATEGORY": "NONE_SUCCESSFUL_HIT",
+            "LESSON": "Earnings beat and guidance raise confirmed institutional re-rating.",
+            "RESOLUTION_DEADLINE": "2026-07-31"
         }
         is_clean, missing, repaired = validate_and_repair_row(clean_row)
         self.assertTrue(is_clean)
         self.assertEqual(len(missing), 0)
         self.assertEqual(repaired["TICKER"], "FORM")
 
-    def test_validate_and_repair_row_missing_fields(self):
-        incomplete_row = {
-            "TICKER": "RXT",
-            "EVENT": "Backlog Turnaround",
-            "MECHANISM": "Sustained Re-rating"
+    def test_validate_and_repair_row_stale_overdue(self):
+        stale_row = {
+            "ROW_ID": "ROW_OLD",
+            "LOGGED_AT_UTC": "2026-07-20T12:00:00Z",
+            "TICKER": "OLD_TICKER",
+            "OUTCOME": "PENDING",
+            "RESOLUTION_DEADLINE": "2026-07-25" # Passed deadline
         }
-        is_clean, missing, repaired = validate_and_repair_row(incomplete_row)
-        self.assertFalse(is_clean)
-        self.assertIn("SOURCE_URL", missing)
-        self.assertIn("CURRENT_PRICE_VERIFIED", missing)
-        self.assertEqual(repaired["SOURCE_URL"], "https://www.sec.gov/edgar")
-        self.assertEqual(repaired["OUTCOME"], "PENDING")
+        is_clean, missing, repaired = validate_and_repair_row(stale_row)
+        self.assertEqual(repaired["OUTCOME_STATUS"], "STALE_OVERDUE_RESOLUTION")
+        self.assertIn("STALE ROW", repaired["AUDIT_WARNING"])
 
 if __name__ == "__main__":
     unittest.main()

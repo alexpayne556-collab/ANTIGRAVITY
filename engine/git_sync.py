@@ -1,28 +1,16 @@
 import os
-from pathlib import Path
 from typing import Dict, Any
 
-
-def _resolve_base_dir(base_dir: str | None = None) -> Path:
-    """Resolve a dynamic project root path that works across platforms."""
-    if base_dir:
-        return Path(base_dir).expanduser().resolve()
-    return Path(__file__).resolve().parent.parent
-
-def generate_repository_manifest(base_dir: str | None = None) -> Dict[str, Any]:
+def generate_repository_manifest(base_dir: str) -> Dict[str, Any]:
     """
     Generates a repository manifest for GitHub / Claude Code export.
     Verifies that all required files and documentation exist for external pulling.
     """
-    resolved_base_dir = _resolve_base_dir(base_dir)
-    engine_dir = resolved_base_dir / "engine"
-    tests_dir = resolved_base_dir / "tests"
-
-    engine_files = [f.name for f in engine_dir.iterdir() if f.suffix == ".py"]
-    test_files = [f.name for f in tests_dir.iterdir() if f.suffix == ".py"]
-
-    has_readme = (resolved_base_dir / "README.md").exists()
-    has_requirements = (resolved_base_dir / "requirements.txt").exists()
+    engine_files = [f for f in os.listdir(os.path.join(base_dir, "engine")) if f.endswith(".py")]
+    test_files = [f for f in os.listdir(os.path.join(base_dir, "tests")) if f.endswith(".py")]
+    
+    has_readme = os.path.exists(os.path.join(base_dir, "README.md"))
+    has_requirements = os.path.exists(os.path.join(base_dir, "requirements.txt"))
 
     return {
         "engine_modules_count": len(engine_files),
@@ -34,15 +22,12 @@ def generate_repository_manifest(base_dir: str | None = None) -> Dict[str, Any]:
         "ready_for_git_export": len(engine_files) >= 5 and len(test_files) >= 5
     }
 
-def create_project_documentation(base_dir: str | None = None) -> None:
+def create_project_documentation(base_dir: str) -> None:
     """
     Creates standard README.md and requirements.txt for external Git/Claude Code export.
     """
-    resolved_base_dir = _resolve_base_dir(base_dir)
-    os.makedirs(resolved_base_dir, exist_ok=True)
-
-    readme_path = resolved_base_dir / "README.md"
-    requirements_path = resolved_base_dir / "requirements.txt"
+    readme_path = os.path.join(base_dir, "README.md")
+    requirements_path = os.path.join(base_dir, "requirements.txt")
 
     readme_content = (
         "# Master Catalyst Trading Engine\n\n"

@@ -1,10 +1,6 @@
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List, Tuple, Optional
 
 def calculate_cash_runway_quarters(cash_and_st_investments: float, quarterly_cash_burn: float) -> float:
-    """
-    Computes cash runway in quarters: (Cash + Short-Term Investments) / Quarterly Cash Burn.
-    Returns infinity if cash burn <= 0 (cash flow positive).
-    """
     if quarterly_cash_burn <= 0:
         return float('inf')
     return cash_and_st_investments / quarterly_cash_burn
@@ -15,11 +11,6 @@ def calculate_trailing_falsifier(
     atr_14: float,
     initial_falsifier_price: float
 ) -> float:
-    """
-    Enhancement 1: Dynamic Volatility-Based Trailing Falsifier.
-    If position advances >= 10% from entry, trail stop at highest_price_reached - (1.5 * atr_14).
-    Guarantees profit protection on winning trades.
-    """
     if highest_price_reached >= current_price * 1.10:
         trailing_stop = highest_price_reached - (1.5 * atr_14)
         return max(initial_falsifier_price, round(trailing_stop, 2))
@@ -30,11 +21,6 @@ def apply_sector_concentration_guardrails(
     max_sector_pct: float = 0.40,
     max_total_propositions: int = 4
 ) -> List[Dict[str, Any]]:
-    """
-    Enhancement 2: Sector Concentration Guardrails.
-    Limits candidates so no single sector exceeds max_sector_pct of total propositions.
-    Prevents single-sector regulatory/macro shocks from wiping out portfolio returns.
-    """
     selected = []
     sector_counts = {}
     max_per_sector = max(1, int(max_total_propositions * max_sector_pct))
@@ -52,12 +38,6 @@ def apply_sector_concentration_guardrails(
 def evaluate_disqualification_gates(
     ticker_data: Dict[str, Any]
 ) -> Tuple[bool, str, Dict[str, Any]]:
-    """
-    Evaluates disqualification gates for a ticker:
-    1. Market Cap Gate ($20M to $300M preferred).
-    2. Cash Burn & Active S-3/ATM Dilution Gate.
-    3. Primary Filing Verification Gate.
-    """
     ticker = ticker_data.get("TICKER", "UNKNOWN")
     market_cap_m = ticker_data.get("market_cap_m", 100.0)
     cash_m = ticker_data.get("cash_and_st_investments_m", 10.0)
@@ -65,19 +45,18 @@ def evaluate_disqualification_gates(
     has_active_s3_atm = ticker_data.get("has_active_s3_atm", False)
     has_primary_filing = ticker_data.get("has_primary_filing", True)
     
-    # 1. Market Cap Boundary
+    # STRICT MICRO-CAP BOUNDARY: $20M to $300M (No large cap overrides permitted)
     if market_cap_m < 20.0 or market_cap_m > 300.0:
-        if not ticker_data.get("allow_large_cap_exception", False):
-            return False, f"DISQUALIFIED: Market cap ${market_cap_m:.1f}M outside $20M-$300M range", ticker_data
+        return False, f"DISQUALIFIED: Market cap ${market_cap_m:.1f}M outside $20M-$300M micro-cap boundary", ticker_data
 
-    # 2. Primary Filing Gate
+    # Primary Filing Gate
     if not has_primary_filing:
         ticker_data["FILING_STATUS"] = "NO FILING FOUND"
         return False, "DISQUALIFIED: No primary filing or official press release found (NO FILING FOUND)", ticker_data
     else:
         ticker_data["FILING_STATUS"] = "VERIFIED_PRIMARY_SOURCE"
 
-    # 3. Cash Burn & Dilution Gate
+    # Cash Burn & Dilution Gate
     runway_quarters = calculate_cash_runway_quarters(cash_m, burn_m)
     ticker_data["CASH_RUNWAY_QUARTERS"] = runway_quarters
     
