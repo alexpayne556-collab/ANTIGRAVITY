@@ -1,5 +1,5 @@
 # ANTI-GRAVITY DETERMINISTIC STATE REPORT
-**Generated At (UTC)**: `2026-07-31T17:17:10.889790+00:00`  
+**Generated At (UTC)**: `2026-07-31T17:41:36.051154+00:00`  
 **Inspection Status**: `SUCCESS`  
 
 --- 
@@ -20,7 +20,7 @@
 | `calibration.py` | 214 | 8856 |
 | `car_model.py` | 17 | 703 |
 | `classification.py` | 119 | 5218 |
-| `darwin_evolver.py` | 103 | 4379 |
+| `darwin_evolver.py` | 91 | 3810 |
 | `dashboard.py` | 72 | 3508 |
 | `entry_zones.py` | 79 | 3488 |
 | `gating.py` | 66 | 2768 |
@@ -29,7 +29,7 @@
 | `liquidity.py` | 60 | 2327 |
 | `mandate_lift.py` | 18 | 753 |
 | `portfolio_risk.py` | 37 | 1556 |
-| `post_mortem.py` | 63 | 3034 |
+| `post_mortem.py` | 90 | 4054 |
 | `regenerative_arm.py` | 101 | 4586 |
 | `sheets_bridge.py` | 79 | 2981 |
 | `state_report.py` | 223 | 8885 |

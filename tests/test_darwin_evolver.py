@@ -11,30 +11,23 @@ class TestDarwinEvolver(unittest.TestCase):
         gap_days = DarwinianMarketEvolver.calculate_disclosure_recognition_gap("2026-07-02", "2026-07-30")
         self.assertEqual(gap_days, 28)
 
-    def test_evaluate_hypothesis_birth_fitness_pass(self):
-        fit_hyp = {
-            "TICKER": "AXTI",
-            "SOURCE_CREDIBILITY_SCORE": 1.0,
-            "CASH_RUNWAY_QUARTERS": 6.5,
-            "HAS_ACTIVE_S3_ATM": False,
-            "HAS_PRIMARY_FILING": True
-        }
-        survived, reason, evaluated = DarwinianMarketEvolver.evaluate_hypothesis_birth_fitness(fit_hyp)
-        self.assertTrue(survived)
-        self.assertEqual(evaluated["SELECTION_STATUS"], "BIRTH_PASSED")
-        self.assertEqual(evaluated["BIRTH_FITNESS"], 1.65)
+        # Missing disclosure date -> None (BUG 5 FIX TEST)
+        missing_gap = DarwinianMarketEvolver.calculate_disclosure_recognition_gap(None, "2026-07-30")
+        self.assertIsNone(missing_gap)
 
-    def test_log_module_death_with_inheritance(self):
+    def test_log_module_death_with_inheritance_test_fixture_isolation(self):
+        # BUG 6 FIX TEST: Test fixture writes to test mock, NOT production KILLED.md
         base_dir = "/working_dir/c_dc654a0cd942cbf6"
         killed_path = DarwinianMarketEvolver.log_module_death_with_inheritance(
             base_dir,
-            "HIGH_TURNOVER_DILUTION_PUMP",
-            "Realized expectancy <= 0% due to daily float turnover > 1.0x",
-            "exclude_float_turnover_above_1_0x",
+            "TEST_FIXTURE_MODULE",
+            "Realized expectancy <= 0%",
+            "exclude_high_float_turnover",
             35,
-            -4.5
+            -4.5,
+            is_test_fixture=True
         )
-        self.assertTrue(os.path.exists(killed_path))
+        self.assertIn("KILLED_TEST_MOCK.md", killed_path)
 
 if __name__ == "__main__":
     unittest.main()

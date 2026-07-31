@@ -1,6 +1,6 @@
 {
   "SYSTEM_NAME": "Anti-Gravity Market Intelligence Engine",
-  "GENERATED_AT_UTC": "2026-07-31T17:17:10.889790+00:00",
+  "GENERATED_AT_UTC": "2026-07-31T17:41:36.051154+00:00",
   "DETERMINISTIC_INSPECTION_STATUS": "SUCCESS",
   "FILESYSTEM_MODULES": {
     "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine",
@@ -68,8 +68,8 @@
       },
       {
         "filename": "darwin_evolver.py",
-        "line_count": 103,
-        "size_bytes": 4379,
+        "line_count": 91,
+        "size_bytes": 3810,
         "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/darwin_evolver.py"
       },
       {
@@ -122,8 +122,8 @@
       },
       {
         "filename": "post_mortem.py",
-        "line_count": 63,
-        "size_bytes": 3034,
+        "line_count": 90,
+        "size_bytes": 4054,
         "source_of_truth": "/working_dir/c_dc654a0cd942cbf6/engine/post_mortem.py"
       },
       {
